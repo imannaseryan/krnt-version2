@@ -1,13 +1,12 @@
 import { notFound } from "next/navigation";
 import { articleLangs, getArticle, listArticleSlugs } from "@/lib/content";
 import { ogImageFor, pageMetadata } from "@/lib/seo";
-import { Lang } from "@/lib/site";
+import { Lang, LOCALIZED_LANGS } from "@/lib/site";
 import { ArticleView } from "@/components/views";
 
-const LOCALIZED: Lang[] = ["fa", "ru", "ar", "es"];
 
 export function generateStaticParams() {
-  return LOCALIZED.flatMap((lang) =>
+  return LOCALIZED_LANGS.flatMap((lang) =>
     listArticleSlugs(lang).map((slug) => ({ lang, slug }))
   );
 }
@@ -18,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string; slug: string }>;
 }) {
   const { lang, slug } = await params;
-  if (!LOCALIZED.includes(lang as Lang)) return {};
+  if (!LOCALIZED_LANGS.includes(lang as Lang)) return {};
   const article = getArticle(lang as Lang, slug);
   return pageMetadata({
     lang: lang as Lang,
@@ -38,6 +37,6 @@ export default async function Page({
   params: Promise<{ lang: string; slug: string }>;
 }) {
   const { lang, slug } = await params;
-  if (!LOCALIZED.includes(lang as Lang)) notFound();
+  if (!LOCALIZED_LANGS.includes(lang as Lang)) notFound();
   return <ArticleView lang={lang as Lang} slug={slug} />;
 }

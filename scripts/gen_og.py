@@ -25,9 +25,22 @@ SANS_R = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 YEKAN = os.path.join(ROOT, "public", "fonts", "YekanBakh.ttf")
 
 
+CJK_CANDIDATES = [
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
+    "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+]
+
+
 def font_for(lang, size, bold=True):
     if lang in ("fa", "ar"):
         return ImageFont.truetype(YEKAN, size)
+    if lang == "zh":
+        for cand in CJK_CANDIDATES:
+            if os.path.exists(cand):
+                # TTC face order: JP, KR, SC, TC, HK — index 2 = Simplified Chinese.
+                return ImageFont.truetype(cand, size, index=2)
+        raise SystemExit("No CJK font found; install fonts-noto-cjk")
     return ImageFont.truetype(SANS if bold else SANS_R, size)
 
 
@@ -44,6 +57,19 @@ def base():
 
 
 def wrap(d, text, font, max_w, lang):
+    if lang == "zh":
+        # No word spaces: wrap per character.
+        lines, cur = [], ""
+        for ch in text:
+            trial = cur + ch
+            if d.textlength(trial, font=font) <= max_w or not cur:
+                cur = trial
+            else:
+                lines.append(cur)
+                cur = ch
+        if cur:
+            lines.append(cur)
+        return lines[:4]
     words = text.split()
     lines, cur = [], ""
     for w_ in words:
@@ -127,7 +153,7 @@ def main():
     card("Roadmap 2026 — 2029", "Consolidate. Productize. Capitalize. Scale.", "Execution first", out="roadmap.png")
     card("Support", "Official channels. No seed phrases, ever.", "support@krnt.in", out="support.png")
 
-    for lang in ["en", "fa", "ru", "ar", "es"]:
+    for lang in ["en", "fa", "ru", "ar", "es", "zh"]:
         d = os.path.join(ROOT, "content", "insights", lang)
         if not os.path.isdir(d):
             continue

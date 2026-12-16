@@ -27,7 +27,7 @@ Telegram's Bot Terms restrict connected bots and Mini Apps to the TON blockchain
 
 ## The STON.fi pool, honestly
 
-A KRNT/GRAM liquidity pool exists on STON.fi, TON's main decentralized exchange. Its job today is presence and price reference: it makes KRNT discoverable and verifiable inside TON tooling. Its size, stated plainly: as of 2026-12-16 the pool holds **39.99 KRNT and 1.00 GRAM — about one dollar of liquidity — with zero trades**. That is not a deep market. A swap against a pool that small moves the price violently, and the price such a pool displays is arithmetic, not a market verdict.
+A KRNT/GRAM liquidity pool exists on STON.fi, TON's main decentralized exchange. Its job today is presence and price reference: it makes KRNT discoverable and verifiable inside TON tooling. Its size, stated plainly: as of 2026-12-16 the pool holds **≈40 KRNT and 1 GRAM — about one dollar of liquidity — with zero trades**. That is not a deep market. A swap against a pool that small moves the price violently, and the price such a pool displays is arithmetic, not a market verdict.
 
 DEX pools also carry smart-contract risk, and December 2026 proved it again: STON.fi paused pools after an exploit drained several small pools, then reopened them with treasury-funded replacements. The KRNT pool was not among the drained pools, but the lesson generalizes — before any swap, check the pool's live status, read the price-impact figure the interface shows, and verify the jetton master address character by character.
 

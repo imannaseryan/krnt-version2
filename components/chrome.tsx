@@ -5,16 +5,17 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
-import { ADDR, LINKS, Lang, UI, pathFor } from "../lib/site";
+import { ADDR, HTML_LANG, LANG_LABELS, LINKS, Lang, UI, pathFor } from "../lib/site";
 
 export type LangLink = { lang: Lang; href: string };
 
 function navItems(lang: Lang) {
-  const tonHref = lang === "en" || lang === "fa" ? pathFor(lang, "/ton") : "/ton";
+  const home = pathFor(lang, "/");
   return UI[lang].nav.map((item) => {
-    if (item.href === "/insights") return { ...item, href: pathFor(lang, "/insights") };
-    if (item.href === "/ton") return { ...item, href: tonHref };
-    return item;
+    // Home-section anchors stay inside the current language's homepage.
+    if (item.href.startsWith("/#")) return { ...item, href: `${home}${item.href.slice(1)}` };
+    // /insights and /ton exist in every language.
+    return { ...item, href: pathFor(lang, item.href) };
   });
 }
 
@@ -33,22 +34,22 @@ export function SiteHeader({
   return (
     <header className="fixed top-0 z-50 w-full border-b border-[var(--line)] bg-[color:var(--bg)]/75 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:h-20 md:px-10">
-        <a href="/" className="flex items-center gap-3 font-semibold tracking-[-.04em]">
+        <a href={pathFor(lang, "/")} className="flex items-center gap-3 font-semibold tracking-[-.04em]">
           <div className="flex h-9 items-center">
             <Image
               src="/images/logo.jpg"
               alt="KARNET."
-              width={120}
+              width={36}
               height={36}
               priority
-              className="h-9 w-auto object-contain"
+              className="h-9 w-9 object-contain"
             />
           </div>
           <span>
             KARNET<span className="text-[var(--accent)]">.</span>
           </span>
         </a>
-        <nav className="hidden items-center gap-5 text-[10px] uppercase tracking-[.14em] text-[var(--muted)] lg:flex xl:gap-7 xl:text-[11px] xl:tracking-[.16em]">
+        <nav className="hidden items-center gap-5 text-[10px] uppercase tracking-[.14em] text-[var(--muted)] xl:flex xl:gap-7 xl:text-[11px] xl:tracking-[.16em]">
           {items.map((item) => (
             <a key={item.label} href={item.href} className="transition hover:text-[var(--fg)]">
               {item.label}
@@ -61,14 +62,16 @@ export function SiteHeader({
               <a
                 key={l.lang}
                 href={l.href}
+                hrefLang={HTML_LANG[l.lang]}
+                lang={HTML_LANG[l.lang]}
                 aria-current={l.lang === lang ? "true" : undefined}
-                className={`rounded-full border px-2.5 py-2 text-[10px] uppercase tracking-[.12em] ${
+                className={`rounded-full border px-2.5 py-2 text-[10px] tracking-[.04em] ${
                   l.lang === lang
                     ? "border-[var(--accent)] text-[var(--accent)]"
                     : "border-[var(--line)] text-[var(--muted)] hover:text-[var(--fg)]"
                 }`}
               >
-                {l.lang}
+                {LANG_LABELS[l.lang]}
               </a>
             ))}
           </div>
@@ -80,12 +83,12 @@ export function SiteHeader({
             {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
           </button>
           <a
-            href="/#contact"
+            href={`${pathFor(lang, "/")}#contact`}
             className="hidden rounded-full bg-[var(--fg)] px-5 py-3 text-[10px] font-semibold uppercase tracking-[.14em] text-[var(--bg)] sm:block"
           >
             {t.cta}
           </a>
-          <button className="p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label="menu">
+          <button className="p-2 xl:hidden" onClick={() => setOpen(!open)} aria-label="menu">
             {open ? <X /> : <Menu />}
           </button>
         </div>
@@ -96,7 +99,7 @@ export function SiteHeader({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-[var(--line)] bg-[color:var(--bg)]/95 px-5 pb-5 lg:hidden"
+            className="overflow-hidden border-t border-[var(--line)] bg-[color:var(--bg)]/95 px-5 pb-5 xl:hidden"
           >
             {items.map((item) => (
               <a
@@ -113,13 +116,15 @@ export function SiteHeader({
                 <a
                   key={l.lang}
                   href={l.href}
-                  className={`rounded-full border px-3 py-2 text-[10px] uppercase tracking-[.12em] ${
+                  hrefLang={HTML_LANG[l.lang]}
+                  lang={HTML_LANG[l.lang]}
+                  className={`rounded-full border px-3 py-2 text-[10px] tracking-[.04em] ${
                     l.lang === lang
                       ? "border-[var(--accent)] text-[var(--accent)]"
                       : "border-[var(--line)] text-[var(--muted)]"
                   }`}
                 >
-                  {l.lang}
+                  {LANG_LABELS[l.lang]}
                 </a>
               ))}
             </div>
@@ -133,8 +138,6 @@ export function SiteHeader({
 export function SiteFooter({ lang }: { lang: Lang }) {
   const t = UI[lang];
   const p = (path: string) => pathFor(lang, path);
-  const tonHref = lang === "en" || lang === "fa" ? p("/ton") : "/ton";
-  const riskHref = lang === "en" || lang === "fa" ? p("/risk") : "/risk";
   return (
     <footer className="border-t border-[var(--line)]">
       <div className="mx-auto max-w-[1440px] px-5 py-12 md:px-10">
@@ -153,11 +156,11 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           </div>
           <div className="grid grid-cols-2 gap-x-12 gap-y-3 text-[11px] uppercase tracking-widest text-[var(--muted)]">
             <a className="hover:text-[var(--fg)]" href={p("/insights")}>{t.insights}</a>
-            <a className="hover:text-[var(--fg)]" href={tonHref}>TON</a>
+            <a className="hover:text-[var(--fg)]" href={p("/ton")}>TON</a>
             <a className="hover:text-[var(--fg)]" href={p("/token")}>KRNT</a>
             <a className="hover:text-[var(--fg)]" href={p("/whitepaper")}>White Paper</a>
             <a className="hover:text-[var(--fg)]" href={p("/faq")}>FAQ</a>
-            <a className="hover:text-[var(--fg)]" href={riskHref}>{t.risk}</a>
+            <a className="hover:text-[var(--fg)]" href={p("/risk")}>{t.risk}</a>
             <a className="hover:text-[var(--fg)]" href={LINKS.telegramChannel} target="_blank" rel="noreferrer">Telegram</a>
             <a className="hover:text-[var(--fg)]" href={LINKS.instagram} target="_blank" rel="noreferrer">Instagram</a>
             <a className="hover:text-[var(--fg)]" href={LINKS.x} target="_blank" rel="noreferrer">X</a>

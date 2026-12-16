@@ -1,12 +1,21 @@
+import fs from "fs";
+import path from "path";
 import type { Metadata } from "next";
-import { Lang, LINKS, PREVIEW, SITE_URL, langPrefix } from "./site";
+import { HTML_LANG, Lang, LANGS, LINKS, OG_LOCALE, PREVIEW, SITE_URL, langPrefix } from "./site";
 import { mdToText, FaqItem } from "./content";
+import { HOME_META } from "./home-copy";
 
 export function ogImageFor(kind: string, slug?: string, lang?: Lang): string {
   if (kind === "article" && slug) {
-    return lang && lang !== "en"
-      ? `/og/insights-${slug}-${lang}.png`
-      : `/og/insights-${slug}.png`;
+    if (lang && lang !== "en") {
+      const localized = `/og/insights-${slug}-${lang}.png`;
+      // Fall back to the EN card until the localized PNG is generated.
+      // Never emit a URL that 404s: a missing og:image is worse than an EN one.
+      return fs.existsSync(path.join(process.cwd(), "public", localized))
+        ? localized
+        : `/og/insights-${slug}.png`;
+    }
+    return `/og/insights-${slug}.png`;
   }
   return `/og/${kind}.png`;
 }
@@ -24,7 +33,8 @@ export function pageMetadata(opts: {
   const canonical = `${SITE_URL}${langPrefix(opts.lang)}${opts.path === "/" ? "" : opts.path}`;
   const languages: Record<string, string> = {};
   for (const l of opts.langs ?? [opts.lang]) {
-    languages[l] = `${SITE_URL}${langPrefix(l)}${opts.path === "/" ? "" : opts.path}`;
+    // hreflang keys are BCP-47 tags (zh-CN), not URL segments (zh).
+    languages[HTML_LANG[l]] = `${SITE_URL}${langPrefix(l)}${opts.path === "/" ? "" : opts.path}`;
   }
   languages["x-default"] = `${SITE_URL}${opts.path === "/" ? "" : opts.path}`;
   return {
@@ -37,7 +47,10 @@ export function pageMetadata(opts: {
       description: opts.description,
       url: canonical,
       siteName: "KARNET",
-      locale: opts.lang === "fa" ? "fa_IR" : opts.lang === "ar" ? "ar" : opts.lang,
+      locale: OG_LOCALE[opts.lang],
+      alternateLocale: (opts.langs ?? [opts.lang])
+        .filter((l) => l !== opts.lang)
+        .map((l) => OG_LOCALE[l]),
       type: opts.type ?? "website",
       ...(opts.type === "article" && opts.publishedTime
         ? { publishedTime: opts.publishedTime, authors: ["KARNET"] }
@@ -84,7 +97,7 @@ export function websiteJsonLd() {
     name: "KARNET",
     url: SITE_URL,
     publisher: { "@id": `${SITE_URL}/#organization` },
-    inLanguage: ["en", "fa", "ru", "ar", "es"],
+    inLanguage: LANGS.map((l) => HTML_LANG[l]),
   };
 }
 
@@ -119,7 +132,7 @@ export function articleJsonLd(opts: {
     mainEntityOfPage: url,
     datePublished: opts.date,
     dateModified: opts.date,
-    inLanguage: opts.lang,
+    inLanguage: HTML_LANG[opts.lang],
     image: `${SITE_URL}${opts.ogImage}`,
     author: { "@id": `${SITE_URL}/#organization` },
     publisher: { "@id": `${SITE_URL}/#organization` },
@@ -135,5 +148,34 @@ export function faqJsonLd(faqs: FaqItem[]) {
       name: mdToText(f.q),
       acceptedAnswer: { "@type": "Answer", text: mdToText(f.a) },
     })),
+  };
+}
+
+/** Root-layout metadata per language. Page-level pageMetadata() overrides
+ *  title/description/OG; this supplies metadataBase, the title template,
+ *  defaults and the PREVIEW noindex switch. */
+export function rootMetadata(lang: Lang): Metadata {
+  const meta = HOME_META[lang];
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: meta.title, template: "%s | KARNET" },
+    description: meta.description,
+    alternates: { canonical: `${SITE_URL}${langPrefix(lang)}` },
+    robots: PREVIEW ? { index: false, follow: false } : undefined,
+    openGraph: {
+      title: "KARNET — Build. Invest. Grow.",
+      description: meta.description,
+      url: `${SITE_URL}${langPrefix(lang)}`,
+      siteName: "KARNET",
+      locale: OG_LOCALE[lang],
+      type: "website",
+      images: [{ url: "/og/home.png", width: 1200, height: 630, alt: "KARNET — Build. Invest. Grow." }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "KARNET — Build. Invest. Grow.",
+      description: meta.description,
+      images: ["/og/home.png"],
+    },
   };
 }

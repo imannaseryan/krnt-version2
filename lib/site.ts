@@ -1,9 +1,42 @@
 export const SITE_URL = "https://krnt.in";
 export const PREVIEW = process.env.NEXT_PUBLIC_PREVIEW === "1";
 
-export const LANGS = ["en", "fa", "ru", "ar", "es"] as const;
+export const LANGS = ["en", "fa", "ru", "ar", "es", "zh"] as const;
 export type Lang = (typeof LANGS)[number];
 export const RTL_LANGS: Lang[] = ["fa", "ar"];
+
+/** Localized (non-default) languages: every Lang except "en". */
+export const LOCALIZED_LANGS: Lang[] = LANGS.filter((l) => l !== "en");
+
+/** BCP-47 tag for <html lang>, hreflang keys and JSON-LD inLanguage. */
+export const HTML_LANG: Record<Lang, string> = {
+  en: "en",
+  fa: "fa",
+  ru: "ru",
+  ar: "ar",
+  es: "es",
+  zh: "zh-CN",
+};
+
+/** Open Graph locale (og:locale / og:locale:alternate). */
+export const OG_LOCALE: Record<Lang, string> = {
+  en: "en_US",
+  fa: "fa_IR",
+  ru: "ru_RU",
+  ar: "ar_AR",
+  es: "es_ES",
+  zh: "zh_CN",
+};
+
+/** Native language names for switchers (never show raw codes). */
+export const LANG_LABELS: Record<Lang, string> = {
+  en: "English",
+  fa: "فارسی",
+  ru: "Русский",
+  ar: "العربية",
+  es: "Español",
+  zh: "中文",
+};
 
 export const ADDR = {
   bnbContract: "0xA0dcd9f952842E2e2e5E5441CC50007d169AcE5B",
@@ -166,13 +199,32 @@ export const UI: Record<Lang, UiStrings> = {
     notFoundText: "La página que buscas no existe o se ha movido.",
     backHome: "Volver al inicio",
   },
+  zh: {
+    nav: nav(["构建", "生态系统", "项目", "参与", "KRNT", "洞察", "TON", "文档"]),
+    cta: "与我们合作",
+    home: "首页",
+    insights: "洞察",
+    readMore: "阅读文章",
+    allInsights: "全部洞察",
+    faqTitle: "常见问题",
+    latestInsights: "最新洞察",
+    publishedOn: "发布于",
+    copy: "复制",
+    copied: "已复制",
+    risk: "风险与透明度",
+    footerTagline: "构建。投资。成长。",
+    notFoundTitle: "页面未找到",
+    notFoundText: "您要查找的页面不存在或已移动。请从首页、代币事实表或洞察开始。",
+    backHome: "返回首页",
+  },
 };
 
 /** Content pages that exist per language (route name -> content file name). */
 export const PAGES_BY_LANG: Record<Lang, string[]> = {
   en: ["token", "token-verify", "buy", "faq", "whitepaper", "about", "studio", "portfolio", "roadmap", "support", "ton", "risk"],
   fa: ["token", "token-verify", "buy", "faq", "whitepaper", "about", "studio", "portfolio", "roadmap", "support", "ton", "risk"],
-  ru: ["token", "token-verify", "buy", "faq", "whitepaper", "about", "studio", "portfolio", "roadmap", "support"],
-  ar: ["token", "token-verify", "buy", "faq", "whitepaper", "about", "studio", "portfolio", "roadmap", "support"],
-  es: ["token", "token-verify", "buy", "faq", "whitepaper", "about", "studio", "portfolio", "roadmap", "support"],
+  ru: ["token", "token-verify", "buy", "faq", "whitepaper", "about", "studio", "portfolio", "roadmap", "support", "ton", "risk"],
+  ar: ["token", "token-verify", "buy", "faq", "whitepaper", "about", "studio", "portfolio", "roadmap", "support", "ton", "risk"],
+  es: ["token", "token-verify", "buy", "faq", "whitepaper", "about", "studio", "portfolio", "roadmap", "support", "ton", "risk"],
+  zh: ["token", "token-verify", "buy", "faq", "whitepaper", "about", "studio", "portfolio", "roadmap", "support", "ton", "risk"],
 };

@@ -7,7 +7,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://krnt.in"
-LANGS = ["en", "fa", "ru", "ar", "es"]
+LANGS = ["en", "fa", "ru", "ar", "es", "zh"]
 
 
 def frontmatter(path):
@@ -40,7 +40,8 @@ def main():
     lines.append("Last updated: 2026-12-16")
     lines.append(
         "Languages: English (en, default), Persian (fa), Russian (ru), Arabic (ar), "
-        "Spanish (es). Localized URLs use /fa/, /ru/, /ar/, /es/ prefixes."
+        "Spanish (es), Simplified Chinese (zh-CN). Localized URLs use /fa/, /ru/, "
+        "/ar/, /es/, /zh/ prefixes."
     )
     lines.append("")
     lines.append("## Token facts (canonical — cite this page: https://krnt.in/token)")
@@ -57,7 +58,7 @@ def main():
         "a strategic ceiling, not a promise. A current circulating-supply figure is not published."
     )
     lines.append(
-        "- STON.fi KRNT/GRAM pool: 39.99 KRNT + 1.00 GRAM (≈$1, zero trades, verified "
+        "- STON.fi KRNT/GRAM pool: ≈40 KRNT + 1 GRAM (≈$1, zero trades, verified "
         "2026-12-16) — a presence/price reference, not a deep market."
     )
     lines.append(
@@ -93,7 +94,9 @@ def main():
         lines.append(f"### {title}")
         lines.append(desc)
         langs = ["en"]
-        if path and path != "/whitepaper.pdf":
+        if not path:
+            langs = list(LANGS)
+        elif path != "/whitepaper.pdf":
             name = path.strip("/").replace("/", "-") if path != "/token/verify" else "token-verify"
             for l in LANGS[1:]:
                 if os.path.exists(os.path.join(ROOT, "content", "pages", l, name + ".md")):

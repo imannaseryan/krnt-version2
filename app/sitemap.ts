@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { articleLangs, getArticle, listArticleSlugs, pageLangs } from "../lib/content";
+import { articleLangs, getArticle, listArticleSlugs, listArticles, pageLangs } from "../lib/content";
 
 export const dynamic = "force-static";
-import { LANGS, Lang, PAGES_BY_LANG, SITE_URL, langPrefix } from "../lib/site";
+import { HTML_LANG, LANGS, Lang, PAGES_BY_LANG, SITE_URL, langPrefix } from "../lib/site";
 
 const UPDATED = "2026-12-16";
 
@@ -12,7 +12,7 @@ function entry(
   opts: { priority?: number; lastModified?: string } = {}
 ): MetadataRoute.Sitemap {
   const languages: Record<string, string> = {};
-  for (const l of langs) languages[l] = `${SITE_URL}${langPrefix(l)}${path}`;
+  for (const l of langs) languages[HTML_LANG[l]] = `${SITE_URL}${langPrefix(l)}${path}`;
   languages["x-default"] = `${SITE_URL}${path}`;
   return langs.map((l) => ({
     url: `${SITE_URL}${langPrefix(l)}${path}`,
@@ -25,8 +25,10 @@ function entry(
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const out: MetadataRoute.Sitemap = [];
-  out.push(...entry("", ["en"], { priority: 1 }));
-  out.push(...entry("/insights", [...LANGS], { priority: 0.9 }));
+  out.push(...entry("", [...LANGS], { priority: 1 }));
+  out.push(
+    ...entry("/insights", LANGS.filter((l) => listArticles(l).length > 0), { priority: 0.9 })
+  );
 
   const slugs = new Set<string>();
   for (const l of LANGS) listArticleSlugs(l).forEach((s) => slugs.add(s));

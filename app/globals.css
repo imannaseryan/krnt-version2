@@ -95,7 +95,9 @@ body {
 
 .rtl {
   direction: rtl;
-  font-family: "Yekan Bakh", Arial, sans-serif;
+  /* Vazirmatn covers the Arabic script; Noto Naskh Arabic is the
+     named fallback for systems without it. */
+  font-family: "Yekan Bakh", "Vazirmatn", "Noto Naskh Arabic", Arial, sans-serif;
 }
 
 .ltr {
@@ -125,6 +127,57 @@ button, a { -webkit-tap-highlight-color: transparent; }
     font-size: clamp(3rem, 12vw, 5rem);
     line-height: 0.92;
     letter-spacing: -0.035em;
+  }
+}
+
+.lang-zh {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+/* Non-EN/FA heroes: RU/ES words are long, AR is cursive, ZH is CJK.
+   Sized below .hero-word so nothing clips at 390px. */
+.hero-intl {
+  font-size: clamp(3.2rem, 10vw, 9.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+@media (max-width: 768px) {
+  .hero-intl {
+    font-size: clamp(2.6rem, 13vw, 4.2rem);
+    line-height: 1.05;
+  }
+}
+.lang-zh .hero-intl {
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+/* Letter-spacing must never touch Arabic-script or CJK headings:
+   it breaks Arabic letter joining and looks broken on CJK. */
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] .article-body .eyebrow,
+html[lang="zh-CN"] h1,
+html[lang="zh-CN"] h2,
+html[lang="zh-CN"] h3,
+html[lang="zh-CN"] .article-body .eyebrow {
+  letter-spacing: normal;
+}
+html[lang="zh-CN"] .article-body {
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+/* Long RU/ES/AR/ZH words in the closing headline at phone widths. */
+@media (max-width: 768px) {
+  .lang-ru .final-h2,
+  .lang-es .final-h2,
+  .lang-ar .final-h2,
+  .lang-zh .final-h2 {
+    font-size: 2.75rem;
+    overflow-wrap: break-word;
   }
 }
 
@@ -197,6 +250,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
   border: 1px solid var(--line);
   padding: .1em .35em;
   word-break: break-all;
+}
+.article-body pre {
+  overflow-x: auto;
+  max-width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  margin: 0 0 1.5rem;
+}
+.article-body pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  word-break: normal;
+  white-space: pre;
 }
 .article-body .table-wrap {
   overflow-x: auto;

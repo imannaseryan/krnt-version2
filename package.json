@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "cp out/not-found-static.html out/404.html",
     "start": "next start",
     "lint": "next lint"
   },

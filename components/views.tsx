@@ -11,7 +11,7 @@ import {
   pageLangs,
 } from "../lib/content";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, ogImageFor } from "../lib/seo";
-import { ADDR, LINKS, Lang, RTL_LANGS, UI, langPrefix, pathFor } from "../lib/site";
+import { ADDR, LANGS, LINKS, Lang, RTL_LANGS, UI, langPrefix, pathFor } from "../lib/site";
 import { AddressCard, Breadcrumb, JsonLd } from "./bits";
 import { LangLink, SiteFooter, SiteHeader } from "./chrome";
 
@@ -32,7 +32,7 @@ export function SubpageShell({
 }) {
   const rtl = RTL_LANGS.includes(lang);
   return (
-    <div dir={rtl ? "rtl" : "ltr"} className={rtl ? "rtl" : "ltr"}>
+    <div dir={rtl ? "rtl" : "ltr"} className={`${rtl ? "rtl" : "ltr"} lang-${lang}`}>
       <SiteHeader lang={lang} langLinks={langLinksFor(path, langs)} />
       <main className="pt-16 md:pt-20">{children}</main>
       <SiteFooter lang={lang} />
@@ -47,7 +47,7 @@ function ArticleCard({ article }: { article: Article }) {
       href={pathFor(article.lang, `/insights/${article.slug}`)}
       className="group flex flex-col border border-[var(--line)] bg-[var(--panel)] p-6 transition hover:border-[var(--accent)] md:p-8"
     >
-      <div className="flex items-center justify-between text-[10px] uppercase tracking-[.18em] text-[var(--muted)]">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[10px] uppercase tracking-[.18em] text-[var(--muted)]">
         <span className="text-[var(--accent)]">{article.category}</span>
         <span>{article.date}</span>
       </div>
@@ -69,20 +69,18 @@ export function InsightsHubView({ lang }: { lang: Lang }) {
   const hub = getInsightsHub(lang);
   const articles = listArticles(lang);
   const t = UI[lang];
-  const langs = (["en", "fa", "ru", "ar", "es"] as Lang[]).filter(
-    (l) => listArticles(l).length > 0
-  );
+  const langs = LANGS.filter((l) => listArticles(l).length > 0);
   return (
     <SubpageShell lang={lang} path="/insights" langs={langs}>
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: t.home, path: "/" },
+          { name: t.home, path: pathFor(lang, "/") },
           { name: t.insights, path: pathFor(lang, "/insights") },
         ])}
       />
       <section className="mx-auto max-w-[1100px] px-5 pb-8 pt-12 md:px-10 md:pt-20">
         <Breadcrumb
-          items={[{ name: t.home, href: "/" }, { name: t.insights }]}
+          items={[{ name: t.home, href: pathFor(lang, "/") }, { name: t.insights }]}
         />
         {hub && (
           <div
@@ -124,7 +122,7 @@ export function ArticleView({ lang, slug }: { lang: Lang; slug: string }) {
       />
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: t.home, path: "/" },
+          { name: t.home, path: pathFor(lang, "/") },
           { name: t.insights, path: pathFor(lang, "/insights") },
           { name: article.title, path: pathFor(lang, path) },
         ])}
@@ -133,7 +131,7 @@ export function ArticleView({ lang, slug }: { lang: Lang; slug: string }) {
       <article className="mx-auto max-w-[860px] px-5 pb-20 pt-12 md:px-10 md:pt-20">
         <Breadcrumb
           items={[
-            { name: t.home, href: "/" },
+            { name: t.home, href: pathFor(lang, "/") },
             { name: t.insights, href: pathFor(lang, "/insights") },
             { name: article.category },
           ]}
@@ -164,13 +162,30 @@ export function ArticleView({ lang, slug }: { lang: Lang; slug: string }) {
             </div>
           </section>
         )}
+        <nav
+          aria-label={t.allInsights}
+          className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[var(--line)] pt-8"
+        >
+          <a
+            href={pathFor(lang, "/insights")}
+            className="inline-flex items-center gap-2 border-b border-[var(--accent)] pb-2 text-xs uppercase tracking-widest"
+          >
+            {t.allInsights} <ArrowUpRight size={14} className="rtl:-scale-x-100" />
+          </a>
+          <a
+            href={pathFor(lang, "/")}
+            className="inline-flex items-center gap-2 border-b border-[var(--accent)] pb-2 text-xs uppercase tracking-widest"
+          >
+            {t.backHome} <ArrowUpRight size={14} className="rtl:-scale-x-100" />
+          </a>
+        </nav>
       </article>
       {more.length > 0 && (
         <section className="mx-auto max-w-[1440px] px-5 pb-28 md:px-10 md:pb-36">
           <p className="text-[10px] uppercase tracking-[.25em] text-[var(--accent)]">
             {t.latestInsights}
           </p>
-          <div className="mt-8 grid gap-3 md:grid-cols-3">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
@@ -196,13 +211,13 @@ export function ContentPageView({ lang, name }: { lang: Lang; name: string }) {
     <SubpageShell lang={lang} path={path} langs={langs}>
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: t.home, path: "/" },
+          { name: t.home, path: pathFor(lang, "/") },
           { name: crumbName, path: pathFor(lang, path) },
         ])}
       />
       {page.faqs.length > 0 && <JsonLd data={faqJsonLd(page.faqs)} />}
       <section className="mx-auto max-w-[860px] px-5 pb-28 pt-12 md:px-10 md:pt-20">
-        <Breadcrumb items={[{ name: t.home, href: "/" }, { name: crumbName }]} />
+        <Breadcrumb items={[{ name: t.home, href: pathFor(lang, "/") }, { name: crumbName }]} />
         {name === "ton" && (
           <div className="mt-10 grid gap-3 sm:grid-cols-2">
             <AddressCard
