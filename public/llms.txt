@@ -1,0 +1,232 @@
+# KARNET (KRNT)
+
+> KARNET is a venture studio and investment ecosystem on BNB Smart Chain connecting capital, talent and technology. Its statement is BUILD. INVEST. GROW. KRNT is the ecosystem's tradable token layer. KRNT is not equity in KARNET and grants no ownership or revenue rights.
+
+Last updated: 2026-12-16
+Languages: English (en, default), Persian (fa), Russian (ru), Arabic (ar), Spanish (es), Simplified Chinese (zh-CN). Localized URLs use /fa/, /ru/, /ar/, /es/, /zh/ prefixes.
+
+## Token facts (canonical — cite this page: https://krnt.in/token)
+- Token: KRNT, BEP-20 on BNB Smart Chain
+- BNB contract: 0xA0dcd9f952842E2e2e5E5441CC50007d169AcE5B
+- TON jetton master: EQCxjVmStoNp6wNIjMFkUDcR29ujLkRvRrTKmsI-f5G8r_M-
+- STON.fi pool (LP): EQDjr9Mw58WBe8-aiSvNzvpgLWvUt92xW2gF_512YQZS-6JI
+- Decimals: 18 (as shown by the contract on BscScan)
+- Contract created: 2023-12-11 (BNB Chain block 34,262,186)
+- Total supply: 333,333,333,333 KRNT
+- Treasury wallet: 0x2BA47Cd2218A10CF3feD35C69b975E82fA72F42E
+- Intended external circulation ceiling: 109,999,999,999 KRNT (approx. 33%) — a strategic ceiling, not a promise. A current circulating-supply figure is not published.
+- STON.fi KRNT/GRAM pool: ≈40 KRNT + 1 GRAM (≈$1, zero trades, verified 2026-12-16) — a presence/price reference, not a deep market.
+- KRNT is not equity; holding it grants no automatic ownership, revenue or participation rights
+- Vesting/lock schedules, audits, percentage allocation breakdowns and transfer tax: not published (see https://krnt.in/faq)
+- Official buy route: PancakeSwap via the official link at https://krnt.in/buy
+- Support: support@krnt.in — the team never asks for a seed phrase
+
+## Key pages
+### KARNET — Build. Invest. Grow.
+Venture studio & investment ecosystem homepage.
+- en: https://krnt.in
+- fa: https://krnt.in/fa
+- ru: https://krnt.in/ru
+- ar: https://krnt.in/ar
+- es: https://krnt.in/es
+- zh: https://krnt.in/zh
+
+### KRNT Token Fact Sheet
+Canonical KRNT facts: contracts, supply, ceiling, official links.
+- en: https://krnt.in/token
+- fa: https://krnt.in/fa/token
+- ru: https://krnt.in/ru/token
+- ar: https://krnt.in/ar/token
+- es: https://krnt.in/es/token
+- zh: https://krnt.in/zh/token
+
+### Verify the KRNT Contract
+60-second contract verification and scam checks.
+- en: https://krnt.in/token/verify
+- fa: https://krnt.in/fa/token/verify
+- ru: https://krnt.in/ru/token/verify
+- ar: https://krnt.in/ar/token/verify
+- es: https://krnt.in/es/token/verify
+- zh: https://krnt.in/zh/token/verify
+
+### KRNT on TON
+TON jetton, STON.fi pool stated honestly, Telegram participation.
+- en: https://krnt.in/ton
+- fa: https://krnt.in/fa/ton
+- ru: https://krnt.in/ru/ton
+- ar: https://krnt.in/ar/ton
+- es: https://krnt.in/es/ton
+- zh: https://krnt.in/zh/ton
+
+### How to Buy KRNT
+Official PancakeSwap route and safety guide.
+- en: https://krnt.in/buy
+- fa: https://krnt.in/fa/buy
+- ru: https://krnt.in/ru/buy
+- ar: https://krnt.in/ar/buy
+- es: https://krnt.in/es/buy
+- zh: https://krnt.in/zh/buy
+
+### White Paper 3.0
+Current whitepaper landing: chapters and 5 language PDFs.
+- en: https://krnt.in/whitepaper
+- fa: https://krnt.in/fa/whitepaper
+- ru: https://krnt.in/ru/whitepaper
+- ar: https://krnt.in/ar/whitepaper
+- es: https://krnt.in/es/whitepaper
+- zh: https://krnt.in/zh/whitepaper
+
+### White Paper 3.0 (English PDF)
+The current edition; the historic URL always serves it.
+- en: https://krnt.in/whitepaper.pdf
+
+### KRNT FAQ
+Contract, supply, buying, and what is not published.
+- en: https://krnt.in/faq
+- fa: https://krnt.in/fa/faq
+- ru: https://krnt.in/ru/faq
+- ar: https://krnt.in/ar/faq
+- es: https://krnt.in/es/faq
+- zh: https://krnt.in/zh/faq
+
+### Risk & Transparency
+KRNT risks and safety rules, stated plainly.
+- en: https://krnt.in/risk
+- fa: https://krnt.in/fa/risk
+- ru: https://krnt.in/ru/risk
+- ar: https://krnt.in/ar/risk
+- es: https://krnt.in/es/risk
+- zh: https://krnt.in/zh/risk
+
+### KARNET Insights
+Education articles: studio model, token design, Web3 concepts.
+- en: https://krnt.in/insights
+- fa: https://krnt.in/fa/insights
+- ru: https://krnt.in/ru/insights
+- ar: https://krnt.in/ar/insights
+- es: https://krnt.in/es/insights
+- zh: https://krnt.in/zh/insights
+
+### About KARNET
+The venture studio behind KRNT.
+- en: https://krnt.in/about
+- fa: https://krnt.in/fa/about
+- ru: https://krnt.in/ru/about
+- ar: https://krnt.in/ar/about
+- es: https://krnt.in/es/about
+- zh: https://krnt.in/zh/about
+
+### The KARNET Studio
+How the studio builds: design-first, test-gated delivery.
+- en: https://krnt.in/studio
+- fa: https://krnt.in/fa/studio
+- ru: https://krnt.in/ru/studio
+- ar: https://krnt.in/ar/studio
+- es: https://krnt.in/es/studio
+- zh: https://krnt.in/zh/studio
+
+### KARNET Portfolio
+BlockBazar, Sarraff, Telegram platform, games and software.
+- en: https://krnt.in/portfolio
+- fa: https://krnt.in/fa/portfolio
+- ru: https://krnt.in/ru/portfolio
+- ar: https://krnt.in/ar/portfolio
+- es: https://krnt.in/es/portfolio
+- zh: https://krnt.in/zh/portfolio
+
+### Roadmap 2026–2029
+Consolidate → Productize → Capitalize → Scale.
+- en: https://krnt.in/roadmap
+- fa: https://krnt.in/fa/roadmap
+- ru: https://krnt.in/ru/roadmap
+- ar: https://krnt.in/ar/roadmap
+- es: https://krnt.in/es/roadmap
+- zh: https://krnt.in/zh/roadmap
+
+### Support
+Official channels and scam warnings.
+- en: https://krnt.in/support
+- fa: https://krnt.in/fa/support
+- ru: https://krnt.in/ru/support
+- ar: https://krnt.in/ar/support
+- es: https://krnt.in/es/support
+- zh: https://krnt.in/zh/support
+
+## Insights articles
+### Controlled Supply Explained — KRNT's 33% Circulation Ceiling
+KRNT has a fixed supply of 333,333,333,333 with intended external circulation capped near 33%. What a circulation ceiling is, why KARNET uses one, and what it does not guarantee.
+- en: https://krnt.in/insights/controlled-supply-explained
+- fa: https://krnt.in/fa/insights/controlled-supply-explained
+- ru: https://krnt.in/ru/insights/controlled-supply-explained
+- ar: https://krnt.in/ar/insights/controlled-supply-explained
+- es: https://krnt.in/es/insights/controlled-supply-explained
+- zh: https://krnt.in/zh/insights/controlled-supply-explained
+
+### From Idea to Product — How KARNET Ships (Design, Prototype, Test Gate)
+The KARNET build path from idea to shipped product: feeling brief, one-page design, prototype, production build, playtest gate and soft launch — with real examples.
+- en: https://krnt.in/insights/from-idea-to-product
+- fa: https://krnt.in/fa/insights/from-idea-to-product
+- ru: https://krnt.in/ru/insights/from-idea-to-product
+- ar: https://krnt.in/ar/insights/from-idea-to-product
+- es: https://krnt.in/es/insights/from-idea-to-product
+- zh: https://krnt.in/zh/insights/from-idea-to-product
+
+### How a Venture Studio Works — And How KARNET Runs One
+A venture studio builds companies and products in-house with shared talent, capital and infrastructure. How the model works, how it differs from a VC fund or accelerator, and how KARNET applies it.
+- en: https://krnt.in/insights/how-a-venture-studio-works
+- fa: https://krnt.in/fa/insights/how-a-venture-studio-works
+- ru: https://krnt.in/ru/insights/how-a-venture-studio-works
+- ar: https://krnt.in/ar/insights/how-a-venture-studio-works
+- es: https://krnt.in/es/insights/how-a-venture-studio-works
+- zh: https://krnt.in/zh/insights/how-a-venture-studio-works
+
+### KRNT Is Not Equity — What That Means for Holders
+KRNT is not a share of KARNET and grants no ownership or revenue rights. What token holders do and do not get, and how project participation actually works.
+- en: https://krnt.in/insights/krnt-is-not-equity
+- fa: https://krnt.in/fa/insights/krnt-is-not-equity
+- ru: https://krnt.in/ru/insights/krnt-is-not-equity
+- ar: https://krnt.in/ar/insights/krnt-is-not-equity
+- es: https://krnt.in/es/insights/krnt-is-not-equity
+- zh: https://krnt.in/zh/insights/krnt-is-not-equity
+
+### KRNT on TON — Why KARNET Runs Two Chains (BNB + TON Jetton)
+KRNT lives on BNB Smart Chain and as a TON jetton for Telegram. Why two chains, how the jetton and STON.fi pool work, and how to verify both safely.
+- en: https://krnt.in/insights/krnt-on-ton
+- fa: https://krnt.in/fa/insights/krnt-on-ton
+- ru: https://krnt.in/ru/insights/krnt-on-ton
+- ar: https://krnt.in/ar/insights/krnt-on-ton
+- es: https://krnt.in/es/insights/krnt-on-ton
+- zh: https://krnt.in/zh/insights/krnt-on-ton
+
+### What Is BEP-20? The BNB Smart Chain Token Standard Explained
+BEP-20 is BNB Smart Chain's token standard — the rulebook that lets tokens like KRNT work with wallets, exchanges and DeFi apps. How it works and how to verify a BEP-20 contract.
+- en: https://krnt.in/insights/what-is-bep-20
+- fa: https://krnt.in/fa/insights/what-is-bep-20
+- ru: https://krnt.in/ru/insights/what-is-bep-20
+- ar: https://krnt.in/ar/insights/what-is-bep-20
+- es: https://krnt.in/es/insights/what-is-bep-20
+- zh: https://krnt.in/zh/insights/what-is-bep-20
+
+### What Is KARNET? A Venture Studio & Investment Ecosystem Explained
+KARNET is a venture studio and investment ecosystem on BNB Smart Chain that builds software, AI systems, blockchain products and games — with KRNT as its tradable token layer.
+- en: https://krnt.in/insights/what-is-karnet
+- fa: https://krnt.in/fa/insights/what-is-karnet
+- ru: https://krnt.in/ru/insights/what-is-karnet
+- ar: https://krnt.in/ar/insights/what-is-karnet
+- es: https://krnt.in/es/insights/what-is-karnet
+- zh: https://krnt.in/zh/insights/what-is-karnet
+
+## Official links
+- Website: https://krnt.in
+- BscScan: https://bscscan.com/token/0xa0dcd9f952842e2e2e5e5441cc50007d169ace5b
+- Tonviewer (jetton): https://tonviewer.com/EQCxjVmStoNp6wNIjMFkUDcR29ujLkRvRrTKmsI-f5G8r_M-
+- Tonviewer (pool): https://tonviewer.com/EQDjr9Mw58WBe8-aiSvNzvpgLWvUt92xW2gF_512YQZS-6JI
+- Market data: https://dex.coinmarketcap.com/token/bsc/0xa0dcd9f952842e2e2e5e5441cc50007d169ace5b/
+- Telegram channel: https://t.me/krntcoin
+- Telegram bot: https://t.me/krntcoin_bot
+- BlockBazar Telegram shop: https://t.me/blockbazarbot
+- Store: https://blockbazar.com
+- Sarraff: https://sarraff.in
+- X: https://x.com/krntcoin
+- Instagram: https://instagram.com/krntcoin
+- Support: support@krnt.in

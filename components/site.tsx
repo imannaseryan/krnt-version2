@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDownRight,
@@ -14,239 +14,80 @@ import {
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
+import { CopyButton } from "./bits";
+import { SiteFooter } from "./chrome";
+import { HTML_LANG, LANGS, LANG_LABELS, Lang, RTL_LANGS, pathFor } from "../lib/site";
+import { HOME_COPY } from "../lib/home-copy";
 
-type Lang = "en" | "fa";
-
-const copy = {
-  en: {
-    nav: [
-      "Build",
-      "Ecosystem",
-      "Projects",
-      "Ownership",
-      "KRNT",
-      "Documentation",
-    ],
-    cta: "Work with us",
-    kicker: "VENTURE STUDIO & INVESTMENT ECOSYSTEM",
-    hero: "BUILD. INVEST. GROW.",
-    sub: "We connect capital, talent and technology to build products, projects and sustainable value.",
-    idea: "Bring an idea",
-    invest: "Explore KRNT",
-    scroll: "Scroll to explore",
-    thesis: "FROM IDEAS TO VALUE",
-    thesisText:
-      "Karnet is built around one operating thesis: connect capital + talent + technology, then repeatedly turn that combination into products and operating projects.",
-    pillars: [
-      [
-        "01",
-        "BUILD",
-        "A compact, AI-augmented production engine for software, AI systems, blockchain products, websites and digital content.",
-      ],
-      [
-        "02",
-        "INVEST",
-        "A selective capital layer for long-term participants and structured project opportunities.",
-      ],
-      [
-        "03",
-        "GROW",
-        "Launch products, create revenue, support selected projects and reinvest value into the portfolio.",
-      ],
-    ],
-    ownership: "CONTRIBUTION BECOMES PARTICIPATION",
-    ownershipText:
-      "Instead of separating contribution from upside, project structures can give contributors project-level economic participation based on the value and role of their contribution.",
-    example: "EXAMPLE STRUCTURE",
-    exampleText:
-      "Illustrative only — allocation varies by project, specialty and agreement.",
-    process: ["DISCOVER", "ARCHITECT", "BUILD", "LAUNCH", "ITERATE", "SCALE"],
-    processTitle: "BUILD ONCE. PRODUCTIZE. SELL. IMPROVE.",
-    flyTitle: "THE KARNET FLYWHEEL",
-    fly: ["CAPITAL", "PRODUCTS", "REVENUE", "REINVESTMENT", "PORTFOLIO GROWTH"],
-    token: "KRNT",
-    tokenText:
-      "The tradable layer of the Karnet ecosystem. KRNT is not equity in Karnet and does not automatically grant project ownership or revenue rights.",
-    supply: "TOTAL SUPPLY",
-    circulation: "INTENDED EXTERNAL CIRCULATION",
-    network: "NETWORK",
-    treasury: "TREASURY",
-    treasuryText:
-      "Assets are separated across primary treasury, cold reserves, liquidity and investment structures for security, control and risk management.",
-    roadmap: "2026 — 2029",
-    roadmapItems: [
-      [
-        "2026",
-        "CONSOLIDATE",
-        "Strengthen the ecosystem, Studio execution, product commercialization preparation and treasury discipline.",
-      ],
-      [
-        "2027",
-        "PRODUCTIZE",
-        "Launch and sell digital products, build the portfolio and structure selected founder partnerships.",
-      ],
-      [
-        "2028",
-        "CAPITALIZE",
-        "Develop a strategic investor network, stronger due diligence and selected project investments.",
-      ],
-      [
-        "2029",
-        "SCALE",
-        "Scale successful products, strategic partnerships, selective exits and reinvestment.",
-      ],
-    ],
-    final: "HAVE SOMETHING WORTH BUILDING?",
-    finalSub: "Let’s turn the idea into an operating project.",
-    footer: "BUILD. INVEST. GROW.",
-    risk: "Risk & transparency",
-    address: "0xA0dcd9f952842E2e2e5E5441CC50007d169AcE5B",
-  },
-  fa: {
-    nav: ["ساخت", "اکوسیستم", "پروژه‌ها", "مالکیت", "KRNT", "مستندات"],
-    cta: "همکاری با ما",
-    kicker: "استودیو سرمایه‌گذاری و تولید",
-    hero: "بساز. سرمایه‌گذاری کن. رشد کن.",
-    sub: "سرمایه، استعداد و فناوری را به هم متصل می‌کنیم تا محصول، پروژه و ارزش پایدار بسازیم.",
-    idea: "ایده‌ات را بیاور",
-    invest: "KRNT را ببین",
-    scroll: "برای مشاهده اسکرول کنید",
-    thesis: "از ایده تا ارزش",
-    thesisText:
-      "تز عملیاتی Karnet ساده است: سرمایه + استعداد + فناوری را به هم متصل می‌کنیم و این ترکیب را به‌صورت مداوم به محصول و پروژه عملیاتی تبدیل می‌کنیم.",
-    pillars: [
-      [
-        "۰۱",
-        "ساخت",
-        "یک موتور تولید فشرده و مجهز به AI برای نرم‌افزار، سیستم‌های هوش مصنوعی، بلاکچین، وب و محتوای دیجیتال.",
-      ],
-      [
-        "۰۲",
-        "سرمایه‌گذاری",
-        "یک لایه سرمایه‌گذاری انتخابی برای مشارکت‌کنندگان بلندمدت و فرصت‌های ساختاریافته پروژه‌ای.",
-      ],
-      [
-        "۰۳",
-        "رشد",
-        "عرضه محصول، ایجاد درآمد، حمایت از پروژه‌های منتخب و سرمایه‌گذاری مجدد ارزش در پرتفولیو.",
-      ],
-    ],
-    ownership: "مشارکت تبدیل به سهم می‌شود",
-    ownershipText:
-      "در ساختارهای پروژه‌ای، مشارکت‌کنندگان می‌توانند بر اساس نقش و ارزش مشارکت خود، از مشارکت اقتصادی در سطح پروژه برخوردار شوند.",
-    example: "ساختار نمونه",
-    exampleText:
-      "صرفاً نمونه است؛ درصدها با توجه به پروژه، تخصص و توافق تغییر می‌کنند.",
-    process: ["کشف", "معماری", "ساخت", "عرضه", "بهبود", "مقیاس"],
-    processTitle: "یک‌بار بساز. محصول کن. بفروش. بهترش کن.",
-    flyTitle: "چرخه رشد KARNET",
-    fly: ["سرمایه", "محصول", "درآمد", "سرمایه‌گذاری مجدد", "رشد پرتفولیو"],
-    token: "KRNT",
-    tokenText:
-      "لایه قابل معامله اکوسیستم Karnet. KRNT سهام Karnet نیست و به‌صورت خودکار مالکیت یا حق درآمد پروژه ایجاد نمی‌کند.",
-    supply: "کل عرضه",
-    circulation: "گردش خارجی هدف‌گذاری‌شده",
-    network: "شبکه",
-    treasury: "خزانه",
-    treasuryText:
-      "دارایی‌ها میان خزانه اصلی، ذخایر سرد، نقدینگی و ساختارهای سرمایه‌گذاری تفکیک می‌شوند.",
-    roadmap: "۲۰۲۶ — ۲۰۲۹",
-    roadmapItems: [
-      [
-        "۲۰۲۶",
-        "تثبیت",
-        "تقویت اکوسیستم، اجرای Studio، آماده‌سازی تجاری‌سازی محصولات و انضباط خزانه.",
-      ],
-      [
-        "۲۰۲۷",
-        "محصول‌سازی",
-        "عرضه و فروش محصولات دیجیتال، ساخت پرتفولیو و همکاری‌های منتخب با بنیان‌گذاران.",
-      ],
-      [
-        "۲۰۲۸",
-        "تأمین سرمایه",
-        "شبکه سرمایه‌گذاران استراتژیک، Due Diligence قوی‌تر و سرمایه‌گذاری انتخابی در پروژه‌ها.",
-      ],
-      [
-        "۲۰۲۹",
-        "مقیاس",
-        "مقیاس‌دهی محصولات موفق، مشارکت‌های استراتژیک، خروج‌های انتخابی و سرمایه‌گذاری مجدد.",
-      ],
-    ],
-    final: "چیزی برای ساختن داری؟",
-    finalSub: "بیایید ایده را به یک پروژه عملیاتی تبدیل کنیم.",
-    footer: "بساز. سرمایه‌گذاری کن. رشد کن.",
-    risk: "ریسک و شفافیت",
-    address: "0xA0dcd9f952842E2e2e5E5441CC50007d169AcE5B",
-  },
+export type LatestArticle = {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  category: string;
 };
 
-export default function Site() {
-  const [lang, setLang] = useState<Lang>("en");
+const JETTON = "EQCxjVmStoNp6wNIjMFkUDcR29ujLkRvRrTKmsI-f5G8r_M-";
+const TREASURY = "0x2BA47Cd2218A10CF3feD35C69b975E82fA72F42E";
+const POOL = "EQDjr9Mw58WBe8-aiSvNzvpgLWvUt92xW2gF_512YQZS-6JI";
+
+function navHrefs(lang: Lang): string[] {
+  const home = pathFor(lang, "/");
+  return [
+    `${home}#build`,
+    `${home}#ecosystem`,
+    `${home}#projects`,
+    `${home}#ownership`,
+    `${home}#krnt`,
+    pathFor(lang, "/insights"),
+    pathFor(lang, "/ton"),
+    `${home}#documentation`,
+  ];
+}
+
+
+export default function Site({
+  latest,
+  lang,
+}: {
+  latest: LatestArticle[];
+  lang: Lang;
+}) {
   const [open, setOpen] = useState(false);
   const { theme, setTheme } = useTheme();
-  const t = copy[lang];
-  const rtl = lang === "fa";
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = rtl ? "rtl" : "ltr";
-  }, [lang, rtl]);
-
-  const switchLang = () => setLang(lang === "en" ? "fa" : "en");
-
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyAddress = async () => {
-    try {
-      await navigator.clipboard.writeText(t.address);
-
-      setCopied(true);
-
-      setTimeout(() => {
-        setCopied(false);
-      }, 2000);
-    } catch (error) {
-      console.error("Failed to copy contract address:", error);
-    }
-  };
+  const t = HOME_COPY[lang];
+  const rtl = RTL_LANGS.includes(lang);
+  const hrefs = navHrefs(lang);
+  const articles = latest;
+  const p = (path: string) => pathFor(lang, path);
 
   return (
-    <main className={rtl ? "rtl" : "ltr"}>
+    <main className={`${rtl ? "rtl" : "ltr"} lang-${lang}`}>
       <header className="fixed top-0 z-50 w-full border-b border-[var(--line)] bg-[color:var(--bg)]/75 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 md:px-10">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:h-20 md:px-10">
           <a
-            href="#top"
+            href={pathFor(lang, "/")}
             className="flex items-center gap-3 font-semibold tracking-[-.04em]"
           >
             <div className="flex h-9 items-center">
               <Image
                 src="/images/logo.jpg"
                 alt="KARNET."
-                width={120}
+                width={36}
                 height={36}
                 priority
-                className="h-9 w-auto object-contain"
+                className="h-9 w-9 object-contain"
               />
             </div>
             <span>
               KARNET<span className="text-[var(--accent)]">.</span>
             </span>
           </a>
-          <nav className="hidden items-center gap-7 text-[11px] uppercase tracking-[.16em] text-[var(--muted)] lg:flex">
+          <nav className="hidden items-center gap-5 text-[10px] uppercase tracking-[.14em] text-[var(--muted)] xl:flex xl:gap-7 xl:text-[11px] xl:tracking-[.16em]">
             {t.nav.map((item, i) => (
               <a
                 key={item}
-                href={
-                  [
-                    "#build",
-                    "#ecosystem",
-                    "#projects",
-                    "#ownership",
-                    "#krnt",
-                    "#documentation",
-                  ][i]
-                }
+                href={hrefs[i]}
                 className="transition hover:text-[var(--fg)]"
               >
                 {item}
@@ -254,12 +95,24 @@ export default function Site() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <button
-              onClick={switchLang}
-              className="rounded-full border border-[var(--line)] px-3 py-2 text-[10px] uppercase tracking-[.16em]"
-            >
-              {lang === "en" ? "FA" : "EN"}
-            </button>
+            <div className="hidden items-center gap-1 sm:flex" aria-label="Language">
+              {LANGS.map((l) => (
+                <a
+                  key={l}
+                  href={pathFor(l, "/")}
+                  hrefLang={HTML_LANG[l]}
+                  lang={HTML_LANG[l]}
+                  aria-current={l === lang ? "true" : undefined}
+                  className={`rounded-full border px-2.5 py-2 text-[10px] tracking-[.04em] ${
+                    l === lang
+                      ? "border-[var(--accent)] text-[var(--accent)]"
+                      : "border-[var(--line)] text-[var(--muted)] hover:text-[var(--fg)]"
+                  }`}
+                >
+                  {LANG_LABELS[l]}
+                </a>
+              ))}
+            </div>
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               aria-label="toggle theme"
@@ -273,7 +126,7 @@ export default function Site() {
             >
               {t.cta}
             </a>
-            <button className="lg:hidden p-2" onClick={() => setOpen(!open)}>
+            <button className="xl:hidden p-2" onClick={() => setOpen(!open)}>
               {open ? <X /> : <Menu />}
             </button>
           </div>
@@ -284,27 +137,35 @@ export default function Site() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t border-[var(--line)] px-5 pb-5 lg:hidden"
+              className="overflow-hidden border-t border-[var(--line)] px-5 pb-5 xl:hidden"
             >
               {t.nav.map((item, i) => (
                 <a
                   onClick={() => setOpen(false)}
                   key={item}
-                  href={
-                    [
-                      "#build",
-                      "#ecosystem",
-                      "#projects",
-                      "#ownership",
-                      "#krnt",
-                      "#documentation",
-                    ][i]
-                  }
+                  href={hrefs[i]}
                   className="block border-b border-[var(--line)] py-4 text-xs uppercase tracking-widest"
                 >
                   {item}
                 </a>
               ))}
+              <div className="flex flex-wrap gap-2 pt-4" aria-label="Language">
+                {LANGS.map((l) => (
+                  <a
+                    key={l}
+                    href={pathFor(l, "/")}
+                    hrefLang={HTML_LANG[l]}
+                    lang={HTML_LANG[l]}
+                    className={`rounded-full border px-3 py-2 text-[10px] tracking-[.04em] ${
+                      l === lang
+                        ? "border-[var(--accent)] text-[var(--accent)]"
+                        : "border-[var(--line)] text-[var(--muted)]"
+                    }`}
+                  >
+                    {LANG_LABELS[l]}
+                  </a>
+                ))}
+              </div>
             </motion.nav>
           )}
         </AnimatePresence>
@@ -315,28 +176,18 @@ export default function Site() {
         className="grid-bg relative flex min-h-screen items-end overflow-hidden px-5 pb-14 pt-28 md:px-10 md:pb-20"
       >
         <div className="mx-auto w-full max-w-[1440px]">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="mb-7 flex items-center gap-3 text-[10px] uppercase tracking-[.25em] text-[var(--accent)]"
-          >
+          <div className="hero-fade mb-7 flex items-center gap-3 text-[10px] uppercase tracking-[.25em] text-[var(--accent)]">
             <span className="h-px w-10 bg-[var(--accent)]" /> {t.kicker}
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.08 }}
-            className="hero-word max-w-[1300px] uppercase"
-          >
+          </div>
+          <h1 className="hero-fade hero-fade-1 hero-word max-w-[1300px] uppercase">
             <span
-              className={`text-gradient vazirmatn-bold ${
-                rtl ? "hero-persian" : ""
-              }`}
+              className={`text-gradient ${
+                lang === "fa" || lang === "ar" ? "vazirmatn-bold" : ""
+              } ${lang === "fa" ? "hero-persian" : lang !== "en" ? "hero-intl" : ""}`}
             >
               {t.hero}
             </span>
-          </motion.h1>
+          </h1>
           <div className="mt-12 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
             <p className="max-w-2xl text-xl leading-relaxed text-[var(--muted)] md:text-2xl">
               {t.sub}
@@ -371,7 +222,7 @@ export default function Site() {
         id="build"
         className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40"
       >
-        <div className="grid gap-12 md:grid-cols-[.75fr_1.25fr]">
+        <div className="grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
           <div>
             <p className="text-[10px] uppercase tracking-[.25em] text-[var(--accent)]">
               {t.thesis}
@@ -410,7 +261,7 @@ export default function Site() {
               <p className="text-[10px] uppercase tracking-[.25em] text-[var(--accent)]">
                 KARNET SYSTEM
               </p>
-              <h2 className="mt-4 text-5xl font-medium tracking-[-.05em] md:text-8xl">
+              <h2 className="mt-4 text-5xl font-medium tracking-[-.05em] sm:text-7xl lg:text-8xl">
                 BUILD / INVEST / GROW
               </h2>
             </div>
@@ -454,7 +305,7 @@ export default function Site() {
                 {[15, 15, 15, 15, 25].map((v, i) => (
                   <div
                     key={i}
-                    className="group border-r border-[var(--line)] p-4 last:border-r-0 md:p-7"
+                    className="group border-r border-[var(--line)] p-2 last:border-r-0 sm:p-4 md:p-7"
                   >
                     <div className="flex h-52 items-end">
                       <motion.div
@@ -464,8 +315,8 @@ export default function Site() {
                         className="w-full bg-[var(--accent)]/70"
                       />
                     </div>
-                    <div className="mt-5 text-2xl font-semibold">{v}%</div>
-                    <div className="mt-1 text-[9px] uppercase tracking-widest text-[var(--muted)]">
+                    <div className="mt-5 text-lg font-semibold sm:text-2xl">{v}%</div>
+                    <div className="mt-1 text-[7px] uppercase tracking-[.05em] text-[var(--muted)] sm:text-[9px] sm:tracking-widest">
                       {i === 4 ? "KARNET" : "CONTRIBUTOR"}
                     </div>
                   </div>
@@ -484,7 +335,7 @@ export default function Site() {
           <p className="text-[10px] uppercase tracking-[.25em] text-[var(--accent)]">
             PRODUCT ENGINE
           </p>
-          <h2 className="mt-4 max-w-4xl text-5xl font-medium tracking-[-.055em] md:text-8xl">
+          <h2 className="mt-4 max-w-4xl text-5xl font-medium tracking-[-.055em] sm:text-7xl lg:text-8xl">
             {t.processTitle}
           </h2>
           <div className="mt-16 grid grid-cols-2 border-l border-t border-[var(--line)] md:grid-cols-6">
@@ -496,7 +347,7 @@ export default function Site() {
                 <span className="text-[10px] text-[var(--muted)]">
                   0{i + 1}
                 </span>
-                <div className="mt-14 text-lg uppercase">{p}</div>
+                <div className="mt-14 text-lg uppercase [overflow-wrap:anywhere]">{p}</div>
               </div>
             ))}
           </div>
@@ -535,40 +386,136 @@ export default function Site() {
             <p className="mt-8 max-w-xl text-lg leading-8 text-[var(--muted)]">
               {t.tokenText}
             </p>
-            <a
-              href="https://dex.coinmarketcap.com/token/bsc/0xa0dcd9f952842e2e2e5e5441cc50007d169ace5b/"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-2 border-b border-[var(--accent)] pb-2 text-xs uppercase tracking-widest"
-            >
-              Market access <ExternalLink size={14} />
-            </a>
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+              <a
+                href="https://dex.coinmarketcap.com/token/bsc/0xa0dcd9f952842e2e2e5e5441cc50007d169ace5b/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 border-b border-[var(--accent)] pb-2 text-xs uppercase tracking-widest"
+              >
+                Market access <ExternalLink size={14} />
+              </a>
+              <a
+                href={p("/token")}
+                className="inline-flex items-center gap-2 border-b border-[var(--accent)] pb-2 text-xs uppercase tracking-widest"
+              >
+                {t.factSheet} <ArrowUpRight size={14} />
+              </a>
+              <a
+                href={p("/token/verify")}
+                className="inline-flex items-center gap-2 border-b border-[var(--accent)] pb-2 text-xs uppercase tracking-widest"
+              >
+                {t.verify} <ArrowUpRight size={14} />
+              </a>
+            </div>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Stat label={t.supply} value="333,333,333,333" />
+          <div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Stat label={t.supply} value="333,333,333,333" />
 
-            <Stat label={t.circulation} value="≈ 33%" />
+              <Stat label={t.circulation} value="≈ 33%" />
 
-            <Stat label={t.network} value="BNB Smart Chain" />
+              <Stat label={t.network} value="BNB Smart Chain · BEP-20" />
 
-            <div className="flex min-h-44 flex-col border border-white/10 bg-[#111B17A3] p-5">
-              <div className="text-[10px] uppercase tracking-[0.2em] text-white/50">
-                CONTRACT
-              </div>
-              <div className="toptobottom"></div>
-              <div className="mt-auto">
-                <button
-                  type="button"
-                  onClick={handleCopyAddress}
-                  className="block text-left text-[10px] uppercase tracking-[0.15em] text-[#7fffd4] transition-all duration-300 hover:opacity-70"
-                >
-                  {copied ? "✓ COPIED" : "COPY TO"}
-                </button>
+              <Stat label={t.decimals} value="18" />
 
-                <div className="mt-2 font-mono text-base text-white/90">
-                  {t.address.slice(0, 10) + "…" + t.address.slice(-8)}
+              <Stat label={t.created} value="2023-12-11" />
+
+              <div className="glass flex min-h-44 flex-col justify-between p-6">
+                <span className="text-[9px] uppercase tracking-[.2em] text-[var(--muted)]">
+                  {t.notPublished}
+                </span>
+                <div>
+                  <p className="text-sm leading-6 text-[var(--muted)]">{t.notPublishedText}</p>
+                  <a href={p("/faq")} className="mt-3 inline-flex items-center gap-1 text-[10px] uppercase tracking-[.15em] text-[var(--accent)]">
+                    FAQ <ArrowUpRight size={12} />
+                  </a>
                 </div>
               </div>
+
+              <div className="glass flex min-h-44 flex-col justify-between gap-4 p-6 sm:col-span-2">
+                <span className="text-[9px] uppercase tracking-[.2em] text-[var(--muted)]">
+                  {t.contract}
+                </span>
+                <div>
+                  <div className="break-all font-mono text-sm leading-7">{t.address}</div>
+                  <div className="mt-3 flex flex-wrap items-center gap-5">
+                    <CopyButton value={t.address} copyLabel={t.copy} copiedLabel={t.copied} />
+                    <a
+                      href="https://bscscan.com/token/0xa0dcd9f952842e2e2e5e5441cc50007d169ace5b"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[.15em] text-[var(--muted)] transition hover:text-[var(--fg)]"
+                    >
+                      BscScan <ExternalLink size={12} />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="glass flex min-h-44 flex-col justify-between gap-4 p-6 sm:col-span-2">
+                <span className="text-[9px] uppercase tracking-[.2em] text-[var(--muted)]">
+                  {t.treasuryWallet}
+                </span>
+                <div>
+                  <div className="break-all font-mono text-sm leading-7">{TREASURY}</div>
+                  <div className="mt-3">
+                    <CopyButton value={TREASURY} copyLabel={t.copy} copiedLabel={t.copied} />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-3 border border-[var(--line)] bg-[var(--panel)] p-6 md:p-8">
+              <p className="text-[10px] uppercase tracking-[.25em] text-[var(--accent)]">
+                {t.tonKicker}
+              </p>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--muted)]">{t.tonText}</p>
+              <div className="mt-6 grid gap-6 md:grid-cols-2">
+                <div>
+                  <div className="text-[9px] uppercase tracking-[.2em] text-[var(--muted)]">{t.jetton}</div>
+                  <div className="mt-2 break-all font-mono text-[13px] leading-6">{JETTON}</div>
+                  <div className="mt-3 flex flex-wrap items-center gap-5">
+                    <CopyButton value={JETTON} copyLabel={t.copy} copiedLabel={t.copied} />
+                    <a
+                      href={`https://tonviewer.com/${JETTON}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[.15em] text-[var(--muted)] transition hover:text-[var(--fg)]"
+                    >
+                      Tonviewer <ExternalLink size={12} />
+                    </a>
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[9px] uppercase tracking-[.2em] text-[var(--muted)]">{t.pool}</div>
+                  <p className="mt-2 text-sm leading-7 text-[var(--muted)]">{t.poolText}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-5">
+                    <a
+                      href={`https://tonviewer.com/${POOL}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[.15em] text-[var(--muted)] transition hover:text-[var(--fg)]"
+                    >
+                      Tonviewer <ExternalLink size={12} />
+                    </a>
+                    <a
+                      href="https://dexscreener.com/ton/eqdjr9mw58wbe8-aisvnzvpglwvut92xw2gf_512yqzs-6ji"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[.15em] text-[var(--muted)] transition hover:text-[var(--fg)]"
+                    >
+                      DexScreener <ExternalLink size={12} />
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <a
+                href={p("/ton")}
+                className="mt-6 inline-flex items-center gap-2 border-b border-[var(--accent)] pb-2 text-xs uppercase tracking-widest"
+              >
+                {t.tonPage} <ArrowUpRight size={14} />
+              </a>
             </div>
           </div>
         </div>
@@ -589,12 +536,10 @@ export default function Site() {
               FIRST.
             </h2>
             <a
-              href="/whitepaper.pdf"
-              target="_blank"
-              rel="noreferrer"
+              href={p("/whitepaper")}
               className="mt-8 inline-flex items-center gap-2 border-b border-[var(--accent)] pb-2 text-xs uppercase tracking-widest"
             >
-              white paper <ExternalLink size={14} />
+              white paper 3.0 <ArrowUpRight size={14} />
             </a>
           </div>
           <div className="border-t border-[var(--line)]">
@@ -612,6 +557,54 @@ export default function Site() {
         </div>
       </section>
 
+      <section id="insights" className="border-t border-[var(--line)]">
+        <div className="mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-36">
+          <div className="flex flex-wrap items-end justify-between gap-8">
+            <div>
+              <p className="text-[10px] uppercase tracking-[.25em] text-[var(--accent)]">
+                {t.insightsKicker}
+              </p>
+              <h2 className="mt-4 text-5xl font-medium tracking-[-.05em] sm:text-7xl lg:text-8xl">
+                {t.insightsTitle}
+              </h2>
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">
+                {t.insightsText}
+              </p>
+            </div>
+            <a
+              href={p("/insights")}
+              className="inline-flex items-center gap-2 border-b border-[var(--accent)] pb-2 text-xs uppercase tracking-widest"
+            >
+              {t.allInsights} <ArrowUpRight size={14} />
+            </a>
+          </div>
+          <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((a) => (
+              <a
+                key={a.slug}
+                href={p(`/insights/${a.slug}`)}
+                className="group flex flex-col border border-[var(--line)] bg-[var(--panel)] p-6 transition hover:border-[var(--accent)] md:p-8"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[10px] uppercase tracking-[.18em] text-[var(--muted)]">
+                  <span className="text-[var(--accent)]">{a.category}</span>
+                  <span>{a.date}</span>
+                </div>
+                <h3 className="mt-6 text-xl font-medium leading-snug tracking-[-.02em] md:text-2xl">
+                  {a.title}
+                </h3>
+                <p className="mt-3 line-clamp-3 text-sm leading-6 text-[var(--muted)]">
+                  {a.description}
+                </p>
+                <span className="mt-6 inline-flex items-center gap-1 text-[10px] uppercase tracking-[.18em] text-[var(--accent)]">
+                  {t.readMore}
+                  <ArrowUpRight size={13} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section
         id="contact"
         className="grid-bg border-t border-[var(--line)] px-5 py-32 md:px-10 md:py-48"
@@ -620,34 +613,42 @@ export default function Site() {
           <p className="text-[10px] uppercase tracking-[.25em] text-[var(--accent)]">
             KARNET
           </p>
-          <h2 className="mt-6 max-w-6xl text-6xl font-medium tracking-[-.065em] md:text-[9rem]">
+          <h2 className="final-h2 mt-6 max-w-6xl text-6xl font-medium tracking-[-.065em] md:text-8xl lg:text-[9rem]">
             {t.final}
           </h2>
           <p className="mt-8 text-xl text-[var(--muted)]">{t.finalSub}</p>
-          <a
-            href="mailto:support@krnt.in"
-            className="mt-10 inline-flex rounded-full bg-[var(--fg)] px-7 py-4 text-xs font-semibold uppercase tracking-widest text-[var(--bg)]"
-          >
-            {t.cta}
-          </a>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <a
+              href="mailto:support@krnt.in"
+              className="inline-flex rounded-full bg-[var(--fg)] px-7 py-4 text-xs font-semibold uppercase tracking-widest text-[var(--bg)]"
+            >
+              {t.cta}
+            </a>
+            <a
+              href="mailto:support@krnt.in"
+              className="text-sm text-[var(--muted)] underline-offset-4 transition hover:text-[var(--fg)] hover:underline"
+            >
+              support@krnt.in
+            </a>
+          </div>
+          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-[11px] uppercase tracking-widest text-[var(--muted)]">
+            <a href="https://t.me/krntcoin" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 transition hover:text-[var(--fg)]">
+              Telegram <ExternalLink size={12} />
+            </a>
+            <a href="https://instagram.com/krntcoin" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 transition hover:text-[var(--fg)]">
+              Instagram <ExternalLink size={12} />
+            </a>
+            <a href="https://x.com/krntcoin" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 transition hover:text-[var(--fg)]">
+              X <ExternalLink size={12} />
+            </a>
+            <a href={p("/risk")} className="inline-flex items-center gap-1 transition hover:text-[var(--fg)]">
+              {t.risk} <ArrowUpRight size={12} />
+            </a>
+          </div>
         </div>
       </section>
 
-      <footer className="border-t border-[var(--line)]">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-10 md:flex-row md:items-center md:justify-between md:px-10">
-          <div>
-            <div className="font-semibold">{t.footer}</div>
-            <div className="mt-2 text-xs text-[var(--muted)]">
-              © 2026 KARNET
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-5 text-[10px] uppercase tracking-widest text-[var(--muted)]">
-            <a href="#documentation">{t.risk}</a>
-            <a href="mailto:support@krnt.in">support@krnt.in</a>
-            <span>Mashhad · PERSIA</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter lang={lang} />
     </main>
   );
 }
