@@ -15,6 +15,7 @@ export type Article = {
   description: string;
   date: string;
   category: string;
+  keywords: string[];
   faq: FaqItem[];
   html: string;
 };
@@ -81,6 +82,13 @@ export function listArticleSlugs(lang: Lang): string[] {
     .sort();
 }
 
+/** Frontmatter dates may arrive as YAML Date objects; normalize to ISO YYYY-MM-DD. */
+function isoDate(v: unknown): string {
+  if (v instanceof Date && !Number.isNaN(v.getTime())) return v.toISOString().slice(0, 10);
+  const m = String(v ?? "").trim().match(/^\d{4}-\d{2}-\d{2}/);
+  return m ? m[0] : "2026-12-16";
+}
+
 export function getArticle(lang: Lang, slug: string): Article | null {
   const file = path.join(CONTENT_DIR, "insights", lang, `${slug}.md`);
   if (!fs.existsSync(file)) return null;
@@ -90,8 +98,9 @@ export function getArticle(lang: Lang, slug: string): Article | null {
     lang,
     title: String(data.title ?? slug),
     description: String(data.description ?? ""),
-    date: data.date ? String(data.date).slice(0, 10) : "2026-12-16",
+    date: isoDate(data.date),
     category: String(data.category ?? "Insights"),
+    keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
     faq: Array.isArray(data.faq) ? (data.faq as FaqItem[]) : [],
     html: renderMarkdown(content, lang),
   };

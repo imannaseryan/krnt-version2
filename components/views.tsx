@@ -118,6 +118,7 @@ export function ArticleView({ lang, slug }: { lang: Lang; slug: string }) {
           description: article.description,
           date: article.date,
           ogImage: og,
+          keywords: article.keywords,
         })}
       />
       <JsonLd

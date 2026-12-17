@@ -121,6 +121,7 @@ export function articleJsonLd(opts: {
   description: string;
   date: string;
   ogImage: string;
+  keywords?: string[];
 }) {
   const url = `${SITE_URL}${langPrefix(opts.lang)}${opts.path}`;
   return {
@@ -133,6 +134,7 @@ export function articleJsonLd(opts: {
     datePublished: opts.date,
     dateModified: opts.date,
     inLanguage: HTML_LANG[opts.lang],
+    ...(opts.keywords?.length ? { keywords: opts.keywords.join(", ") } : {}),
     image: `${SITE_URL}${opts.ogImage}`,
     author: { "@id": `${SITE_URL}/#organization` },
     publisher: { "@id": `${SITE_URL}/#organization` },
@@ -161,6 +163,7 @@ export function rootMetadata(lang: Lang): Metadata {
     title: { default: meta.title, template: "%s | KARNET" },
     description: meta.description,
     alternates: { canonical: `${SITE_URL}${langPrefix(lang)}` },
+    verification: { google: "Cln5Z0dxpqm3sbRjP9OGF1EwXpmk1cQVEr1w8zF-EeE" },
     robots: PREVIEW ? { index: false, follow: false } : undefined,
     openGraph: {
       title: "KARNET — Build. Invest. Grow.",
